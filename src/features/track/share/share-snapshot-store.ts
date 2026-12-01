@@ -1,4 +1,4 @@
-import { canUseStoredTrackerRunCoverage, TRACKER_RUN_COVERAGE_PERCENTAGE_KEYS, type TrackerRunDeltaResult } from '@tmrxjd/platform/tools';
+import { TRACKER_RUN_COVERAGE_PERCENTAGE_KEYS, type TrackerRunDeltaResult } from '@tmrxjd/platform/tools';
 import { getTrackerKv, setTrackerKv } from '../../../services/idb';
 import { logger } from '../../../core/logger';
 import { SHARE_COVERAGE_VERSION } from './share-run-ref';
@@ -59,10 +59,10 @@ export async function readShareSnapshot(ref: string): Promise<ShareSnapshot | nu
     const snapshot = await getTrackerKv<ShareSnapshot>(snapshotKey(ref));
     if (!snapshot || typeof snapshot.run !== 'object' || snapshot.run === null) return null;
     if (snapshot.coverageVersion === SHARE_COVERAGE_VERSION || !snapshot.deltaResult) return snapshot;
-    // Older baselines may have used the superseded hit-based coverage fields.
-    // Leave proven or unrelated comparison fields and the original snapshot intact.
+    // Older baselines lack the shared canonical-count contract for every effect.
+    // Retain unrelated comparisons and the original snapshot without rewriting it.
     const baseline = { ...snapshot.deltaResult.baseline };
-    for (const key of TRACKER_RUN_COVERAGE_PERCENTAGE_KEYS) if (!canUseStoredTrackerRunCoverage(key)) delete baseline[key];
+    for (const key of TRACKER_RUN_COVERAGE_PERCENTAGE_KEYS) delete baseline[key];
     return { ...snapshot, deltaResult: { ...snapshot.deltaResult, baseline } };
   } catch (error) {
     logger.warn('[share-snapshot] failed to read share snapshot', { ref, error });

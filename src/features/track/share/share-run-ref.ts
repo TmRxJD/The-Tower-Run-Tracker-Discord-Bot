@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
  * the custom id rather than pointing at an in-memory cache entry.
  */
 
-export const SHARE_COVERAGE_VERSION = 1;
+export const SHARE_COVERAGE_VERSION = 2;
 
 const DISCORD_CUSTOM_ID_MAX_LENGTH = 100;
 
