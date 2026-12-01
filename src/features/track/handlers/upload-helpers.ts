@@ -1,4 +1,4 @@
-import { readTrackerRunCoveragePercentage } from '@tmrxjd/platform/tools';
+import { readTrackerRunCoveragePercentage, TRACKER_RUN_COVERAGE_PERCENTAGE_KEYS, TRACKER_RUN_COVERAGE_REGISTRY, type TrackerRunCoveragePercentageKey } from '@tmrxjd/platform/tools';
 import { IncompleteRunReportError } from './paste-input-error';
 import { normalizeOcrReportMetric, normalizeReportMetric } from '../shared/report-number';
 import { parseBattleReportRunData } from '@tmrxjd/platform/parity';
@@ -465,20 +465,24 @@ export function generateCoverageDescription(
     return `${filledChar.repeat(filled)}${'⬛'.repeat(empty)}`;
   };
 
-  const coverage = (key: string) => {
+  const coverage = (key: TrackerRunCoveragePercentageKey) => {
     const value = readTrackerRunCoveragePercentage(runData, key);
     return value === null ? null : Math.round(value);
   };
-  const allMetrics: { label: string; value: number | null; block: string; deltaKey: string; metricKey: string }[] = [
-    { label: 'Golden Tower', value: coverage('killsWithGoldenTowerPercentage'), block: '🟨', deltaKey: 'killsWithGoldenTowerPercentage', metricKey: 'goldenTower' },
-    { label: 'Black Hole',   value: coverage('destroyedByBlackHolePercentage'), block: '🟪', deltaKey: 'destroyedByBlackHolePercentage', metricKey: 'blackHole' },
-    { label: 'Spotlight',    value: coverage('destroyedInSpotlightPercentage'), block: '⬜', deltaKey: 'destroyedInSpotlightPercentage', metricKey: 'spotlight' },
-    { label: 'Death Wave',   value: coverage('taggedByDeathWavePercentage'), block: '🟥', deltaKey: 'taggedByDeathWavePercentage', metricKey: 'deathWave' },
-    { label: 'Orbs',         value: coverage('hitByOrbsPercentage'), block: '🟪', deltaKey: 'hitByOrbsPercentage', metricKey: 'orbs' },
-    { label: 'Golden Bot',   value: coverage('destroyedInGoldenBotPercentage'), block: '🟨', deltaKey: 'destroyedInGoldenBotPercentage', metricKey: 'goldenBot' },
-    { label: 'Amp Bot',      value: coverage('killsWithAmplifyBotPercentage'), block: '🟦', deltaKey: 'killsWithAmplifyBotPercentage', metricKey: 'ampBot' },
-    { label: 'Summoned',     value: coverage('summonedEnemiesPercentage'), block: '🟪', deltaKey: 'summonedEnemiesPercentage', metricKey: 'summoned' },
-  ];
+  const presentation: Record<TrackerRunCoveragePercentageKey, { block: string; metricKey: string }> = {
+    killsWithGoldenTowerPercentage: { block: '🟨', metricKey: 'goldenTower' },
+    destroyedByBlackHolePercentage: { block: '🟪', metricKey: 'blackHole' },
+    destroyedInSpotlightPercentage: { block: '⬜', metricKey: 'spotlight' },
+    taggedByDeathWavePercentage: { block: '🟥', metricKey: 'deathWave' },
+    hitByOrbsPercentage: { block: '🟪', metricKey: 'orbs' },
+    destroyedInGoldenBotPercentage: { block: '🟨', metricKey: 'goldenBot' },
+    killsWithAmplifyBotPercentage: { block: '🟦', metricKey: 'ampBot' },
+    summonedEnemiesPercentage: { block: '🟪', metricKey: 'summoned' },
+  };
+  const allMetrics = TRACKER_RUN_COVERAGE_PERCENTAGE_KEYS.map(key => ({
+    label: TRACKER_RUN_COVERAGE_REGISTRY[key].label,
+    value: coverage(key), deltaKey: key, ...presentation[key],
+  }));
 
   const metrics = allMetrics.filter(
     (m): m is typeof m & { value: number } =>
