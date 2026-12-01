@@ -21,8 +21,8 @@ it('maps the documented effect-active current-round export names before coverage
   expect(run.destroyedByOrbs).toBe('80');
   const parts = splitTrackerRunForCollections({ ...run, id: 'export-fixture', runId: 'export-fixture', updatedAt: 1 });
   const stored = stitchTrackerRunCollections(parts.fieldsForPart1, parts.fieldsForPart2)!;
-  expect(buildTrackerRunTableColumnValue(stored, 'Orbs')).toBe('41%');
-  expect(buildTrackerRunTableColumnValue(stored, 'Black Hole')).toBe('74%');
+  expect(buildTrackerRunTableColumnValue(stored, 'Orbs')).toBe('41.0%');
+  expect(buildTrackerRunTableColumnValue(stored, 'Black Hole')).toBe('74.0%');
   expect(resolveAnalysisChartValue('coverageOrbsPct', stored)).toBe(41);
   expect(resolveAnalysisChartValue('coverageBhPct', stored)).toBe(74);
   expect(generateCoverageDescription(stored)).toContain('Orbs: 41%');
@@ -38,8 +38,10 @@ it('preserves explicit zero effect counts despite nonzero hits and final blows',
   const run = imported({ enemiesDestroyedInOrbsThisRound: 0, enemiesDestroyedInBlackholeThisRound: 0 });
   expect(run.killsWithOrbs).toBe('0');
   expect(run.killsWithBlackHole).toBe('0');
-  expect(buildTrackerRunTableColumnValue(run, 'Orbs')).toBe('0%');
-  expect(buildTrackerRunTableColumnValue(run, 'Black Hole')).toBe('0%');
+  expect(resolveAnalysisChartValue('coverageOrbsPct', run)).toBe(0);
+  expect(resolveAnalysisChartValue('coverageBhPct', run)).toBe(0);
+  expect(buildTrackerRunTableColumnValue(run, 'Orbs')).toBe('0.0%');
+  expect(buildTrackerRunTableColumnValue(run, 'Black Hole')).toBe('0.0%');
 });
 
 it('keeps canonical and previously supported aliases ahead of added current-round aliases', () => {

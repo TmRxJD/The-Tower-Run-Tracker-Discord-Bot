@@ -56,10 +56,11 @@ it('normalizes only known writable metrics, without touching IDs, notes, JSON nu
 });
 
 it('uses the same grouped baseline and current metrics for the delta and displayed values', () => {
-  const shared = { type: 'Farming', totalCoins: '1,234.56K', roundDuration: '2h', taggedByDeathWave: '500,00K', totalEnemies: '1,000,000' };
-  const current = { ...shared, totalCoins: '2.469,12K', taggedByDeathWave: '600,00K' };
+  const shared = { type: 'Farming', totalCoins: '1,234.56K', roundDuration: '2h', killsWithDeathWave: '500,00K', taggedByDeathWave: '900,00K', totalEnemies: '1,000,000' };
+  const current = { ...shared, totalCoins: '2.469,12K', killsWithDeathWave: '600,00K', taggedByDeathWave: '950,00K' };
   const baseline = computeTrackerRunDeltaBaseline([shared], 'Farming', 'last');
   expect(baseline.baseline.coins).toBe(1234560);
+  expect(baseline.baseline.taggedByDeathWavePercentage).toBe(50);
   const embed = buildShareEmbed({ user: { username: 'test' }, run: current, runTypeCounts: {}, deltaResult: baseline });
   expect(embed.data.description).toMatch(/Coins: \*\*2.469M\*\*.*\(\+100.00%\)/);
   const coverage = embed.data.fields?.find(field => field.value.includes('Death Wave:'))?.value;
