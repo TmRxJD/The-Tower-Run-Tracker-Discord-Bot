@@ -40,7 +40,7 @@ import {
 } from './upload-helpers';
 import { getMenuRunSummary, getLocalLifetimeData, getLastRun, getLocalRunSummary, runOCR } from '../tracker-api-client';
 import { prepareShareHistory } from '../share/prepared-share';
-import { bindPreparedShareSource, capturePreparedShareCheckpoint, preparedSourceMessageId } from '../share/prepared-share-inputs';
+import { bindPreparedShareSource, capturePreparedShareCheckpoint, type PreparedShareReplyTarget } from '../share/prepared-share-inputs';
 import { peekMenuPrimedSummary } from '../run-menu-cloud-prime';
 import { beginBackgroundAuthoritySync } from '../run-menu-sync';
 import { applyPerHourChartImage, resolveMainMenuPerHourChartAttachment } from '../ui/per-hour-chart-helpers';
@@ -866,7 +866,8 @@ export function pickLastAppwriteUploadedRun(allRuns: Record<string, unknown>[]):
   return best;
 }
 
-export async function renderTrackMenu(interaction: TrackReplyInteractionLike, mode?: TrackerUiMode) {
+export async function renderTrackMenu(interaction: TrackReplyInteractionLike, mode?: TrackerUiMode,
+  replyTarget?: PreparedShareReplyTarget) {
   const resolvedMode = mode ?? getTrackerFlowMode(interaction.user.id);
   const uploadUi = getTrackerUiConfig(resolvedMode).uploadFlows;
   try {
@@ -880,7 +881,7 @@ export async function renderTrackMenu(interaction: TrackReplyInteractionLike, mo
         const lastRun = [...runs].sort((a, b) => estimateTrackerRunTimestamp(b) - estimateTrackerRunTimestamp(a))[0] ?? null;
         const counts = await getLocalRunSummary(userId, runs);
         preparedShareToken = prepareShareHistory({ userId, mode: resolvedMode, profileId: peekPendingUploadProfile(userId),
-          messageId: preparedSourceMessageId(interaction), checkpoint: await capturePreparedShareCheckpoint(userId),
+          checkpoint: await capturePreparedShareCheckpoint(userId),
           history: { runs, selectedRun: lastRun, verified: history.verified !== false,
             completeLocal: history.completeLocal === true || history.verified !== false, capturedAt: Date.now() } });
         return { lastRun, totalRuns: counts.totalRuns, runTypeCounts: counts.runTypeCounts, recentRunsForAnalytics: runs, historyVerified: history.verified !== false };
@@ -923,7 +924,10 @@ export async function renderTrackMenu(interaction: TrackReplyInteractionLike, mo
       deltaResult,
     });
     if (resolvedMode !== 'lifetime' && summary && 'historyVerified' in summary && summary.historyVerified === false) embed.setFooter({ text: 'Offline fallback: showing locally saved history.' });
-    const boundShareToken = await bindPreparedShareSource(preparedShareToken, userId, interaction);
+    // No reply exists yet on the first-reply branch. Use regular Share instead of binding to the wrong message.
+    const boundShareToken = interaction.replied || interaction.deferred
+      ? await bindPreparedShareSource(preparedShareToken, userId, interaction, replyTarget)
+      : null;
     const rows = createMainMenuButtons(resolvedMode, boundShareToken);
     let chartFiles: AttachmentBuilder[] = [];
     if (resolvedMode !== 'lifetime' && summary?.lastRun && analyticsRuns.length > 0) {

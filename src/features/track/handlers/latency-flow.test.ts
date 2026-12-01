@@ -24,6 +24,7 @@ vi.mock('../share/share-snapshot-store', () => ({ saveShareSnapshot: io.snapshot
 vi.mock('../share/share-embed-delivery', () => ({ resolveShareEmbedChannelPayload: async (input: object) => input }));
 vi.mock('./error-handlers', () => ({ handleError: io.errors, logError: io.errors }));
 import { handleDirectTextPaste, renderTrackMenu } from './upload-handlers';
+import { handleShareEmbedTrackRun } from './share-embed-action-handlers';
 import { handleDataSubmission } from './data-review-handlers';
 import { handleTrackMenuShareLast } from './share-handlers';
 import { setShareableRun } from '../share/share-state';
@@ -135,6 +136,53 @@ it('shares the actual generated upload button after deferred cloud identity ackn
   expect(owner.channel.send).toHaveBeenCalledOnce();
   expect(io.list.mock.calls.length).toBe(callsBefore);
   expect(io.snapshot.mock.calls.at(-1)?.[0].runTypeCounts).toEqual({ Farming: 1361 });
+});
+
+it('shares from the private reply opened by Track Run on a public embed', async () => {
+  const owner = {
+    ...interaction(), message: { id: 'public-embed', components: [] }, deferred: false,
+    isMessageComponent: () => true,
+    deferReply: vi.fn(async () => { owner.deferred = true; }),
+    fetchReply: vi.fn(async () => ({ id: 'private-menu' })),
+  };
+  await handleShareEmbedTrackRun(owner as never);
+  expect(owner.deferReply).toHaveBeenCalledWith({ ephemeral: true });
+  const payload = owner.editReply.mock.calls.at(-1)?.[0] as { components: Array<{ components: Array<{ toJSON: () => { custom_id?: string } }> }> };
+  const id = payload.components.flatMap(row => row.components.map(button => button.toJSON().custom_id ?? '')).find(value => value.startsWith(TRACKER_IDS.flow.preparedSharePrefix));
+  expect(id).toBeTruthy();
+  expect(owner.fetchReply).toHaveBeenCalledOnce();
+  expect(owner.fetchReply.mock.invocationCallOrder[0]).toBeLessThan(owner.editReply.mock.invocationCallOrder[0]);
+  const click = { ...interaction(), customId: id!, message: { id: 'private-menu', components: [] } };
+  const callsBefore = io.list.mock.calls.length;
+  await handleTrackMenuShareLast(click as never);
+  expect(io.errors).not.toHaveBeenCalled();
+  expect(click.channel.send).toHaveBeenCalledOnce();
+  expect(io.list.mock.calls.length).toBe(callsBefore);
+});
+
+it('keeps regular Share when the new private reply ID cannot be fetched', async () => {
+  const owner = {
+    ...interaction(), message: { id: 'public-embed', components: [] }, deferred: false,
+    isMessageComponent: () => true,
+    deferReply: vi.fn(async () => { owner.deferred = true; }),
+    fetchReply: vi.fn(async () => { throw new Error('fixture reply lookup failure'); }),
+  };
+  await handleShareEmbedTrackRun(owner as never);
+  const payload = owner.editReply.mock.calls.at(-1)?.[0] as { components: Array<{ components: Array<{ toJSON: () => { custom_id?: string } }> }> };
+  const ids = payload.components.flatMap(row => row.components.map(button => button.toJSON().custom_id ?? ''));
+  expect(ids).toContain(TRACKER_IDS.flow.shareLastMenu);
+  expect(ids.some(id => id.startsWith(TRACKER_IDS.flow.preparedSharePrefix))).toBe(false);
+});
+
+it('binds a slash-command menu to its fetched reply', async () => {
+  const owner = { ...interaction(), message: undefined, fetchReply: vi.fn(async () => ({ id: 'slash-menu' })) };
+  await renderTrackMenu(owner as never, 'track');
+  const payload = owner.editReply.mock.calls.at(-1)?.[0] as { components: Array<{ components: Array<{ toJSON: () => { custom_id?: string } }> }> };
+  const id = payload.components.flatMap(row => row.components.map(button => button.toJSON().custom_id ?? '')).find(value => value.startsWith(TRACKER_IDS.flow.preparedSharePrefix));
+  expect(id).toBeTruthy();
+  const click = { ...interaction(), customId: id!, message: { id: 'slash-menu', components: [] } };
+  await handleTrackMenuShareLast(click as never);
+  expect(click.channel.send).toHaveBeenCalledOnce();
 });
 
 it('prepares a menu invocation once and rejects its old token after a process-cache restart', async () => {

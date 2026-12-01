@@ -97,7 +97,7 @@ export async function handleShareEmbedTrackRun(interaction: MessageComponentInte
       await interaction.deferReply({ ephemeral: true });
     }
     stage = 'render';
-    await renderTrackMenu(interaction as unknown as TrackReplyInteractionLike);
+    await renderTrackMenu(interaction as unknown as TrackReplyInteractionLike, undefined, 'interaction-reply');
   } catch (error) {
     await logError(interaction.client as { channels: { fetch: (id: string) => Promise<unknown> } }, interaction.user, error, 'share_embed_track_run', null, null, stage);
     if (!interaction.replied && !interaction.deferred) {

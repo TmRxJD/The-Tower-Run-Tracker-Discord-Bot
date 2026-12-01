@@ -20,9 +20,13 @@ export function preparedSourceMessageId(interaction: { message?: unknown }): str
   const message = interaction.message as { id?: unknown } | undefined;
   return typeof message?.id === 'string' ? message.id : null;
 }
-export async function bindPreparedShareSource(token: string | null, userId: string, interaction: { message?: unknown }): Promise<string | null> {
+export type PreparedShareReplyTarget = 'component-message' | 'interaction-reply';
+
+export async function bindPreparedShareSource(token: string | null, userId: string, interaction: { message?: unknown },
+  target: PreparedShareReplyTarget = 'component-message'): Promise<string | null> {
   if (!token) return null;
-  let messageId = preparedSourceMessageId(interaction);
+  // A component can open a new reply instead of updating the message it came from.
+  let messageId = target === 'component-message' ? preparedSourceMessageId(interaction) : null;
   if (!messageId) {
     const source = interaction as { fetchReply?: () => Promise<{ id?: string }> };
     if (source.fetchReply) messageId = (await source.fetchReply().catch(() => null))?.id ?? null;

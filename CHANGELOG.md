@@ -1,3 +1,7 @@
+## 2026-12-01 - Fix Share from the private Track Run menu
+
+- Bind prepared Share to the private menu reply opened from a public run embed, not to the public message. Keep normal Share available if the private reply ID cannot be read. Owner and message validation remain intact.
+
 ## 2026-11-26 - Preserve effect-active counters from structured exports
 
 - Recognize the SDK player-data schema’s `enemiesDestroyedInOrbsThisRound` and `enemiesDestroyedInBlackholeThisRound` fields at the shared save importer, mapping them to the same canonical effect-active counts used by pasted Battle Reports.
