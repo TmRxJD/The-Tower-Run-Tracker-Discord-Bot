@@ -1,8 +1,7 @@
 diff --git a/dist/tools/tool-state/save-import/payloads/bots.js b/dist/tools/tool-state/save-import/payloads/bots.js
-index 07ac675d9160da727dac3104864d3bcd942545fe..733903f3530160d8eb851df66ce70e825a227e7d 100644
 --- a/dist/tools/tool-state/save-import/payloads/bots.js
 +++ b/dist/tools/tool-state/save-import/payloads/bots.js
-@@ -40,7 +40,7 @@ function buildBotsImportPayload(extract) {
+@@ -40,7 +40,7 @@
      if (Object.keys(levels).length === 0 && !Object.values(unlocked).some(Boolean))
          return null;
      const synced = new Set(extract.synchronicity?.bots ?? []);
@@ -12,10 +11,9 @@ index 07ac675d9160da727dac3104864d3bcd942545fe..733903f3530160d8eb851df66ce70e82
          : undefined;
      return {
 diff --git a/dist/tools/tool-state/save-import/payloads/labs.d.ts b/dist/tools/tool-state/save-import/payloads/labs.d.ts
-index 495cb0b5c5a0de4a7c84b10ae0f6ce4f4ef54711..057fa6ec1bbd5d8860dc0a3797cf35243d2d913e 100644
 --- a/dist/tools/tool-state/save-import/payloads/labs.d.ts
 +++ b/dist/tools/tool-state/save-import/payloads/labs.d.ts
-@@ -15,7 +15,7 @@ export interface LabImportDisplayRow {
+@@ -15,7 +15,7 @@
  export declare function buildCategoryGroupedLabImportRows(researches: LabResearchSaveRow[]): LabImportDisplayRow[];
  export interface LabsSaveImportPayload {
      currentLabLevels: Record<string, number>;
@@ -24,7 +22,7 @@ index 495cb0b5c5a0de4a7c84b10ae0f6ce4f4ef54711..057fa6ec1bbd5d8860dc0a3797cf3524
          name: string | null;
          progressSeconds: number;
          running: boolean;
-@@ -23,7 +23,7 @@ export interface LabsSaveImportPayload {
+@@ -23,7 +23,7 @@
          lastUpdated: number | null;
          startedAt: number | null;
      }>;
@@ -34,10 +32,9 @@ index 495cb0b5c5a0de4a7c84b10ae0f6ce4f4ef54711..057fa6ec1bbd5d8860dc0a3797cf3524
       * Starred labs, or null when the save has no favourites field at all.
       *
 diff --git a/dist/tools/tool-state/save-import/payloads/labs.js b/dist/tools/tool-state/save-import/payloads/labs.js
-index a9c43b785f831f6ff410c7e4638209ba0e32e81b..c4ea398979d2d1274dda37f592e05c4bdbfe566b 100644
 --- a/dist/tools/tool-state/save-import/payloads/labs.js
 +++ b/dist/tools/tool-state/save-import/payloads/labs.js
-@@ -44,7 +44,7 @@ function buildCategoryGroupedLabImportRows(researches) {
+@@ -44,7 +44,7 @@
  function buildLabsImportPayload(extract) {
      const rawLabLevels = {};
      for (const row of extract.researches) {
@@ -46,7 +43,7 @@ index a9c43b785f831f6ff410c7e4638209ba0e32e81b..c4ea398979d2d1274dda37f592e05c4b
              continue;
          if (!(0, data_1.isLabsResearchLabName)(row.slug))
              continue;
-@@ -83,8 +83,7 @@ function buildLabsImportPayload(extract) {
+@@ -83,8 +83,7 @@
      }
      return {
          currentLabLevels,
@@ -57,10 +54,9 @@ index a9c43b785f831f6ff410c7e4638209ba0e32e81b..c4ea398979d2d1274dda37f592e05c4b
              ? extract.favoriteLabs.filter(slug => (0, data_1.isLabsResearchLabName)(slug))
              : null,
 diff --git a/dist/tools/tool-state/save-import/payloads/modules.js b/dist/tools/tool-state/save-import/payloads/modules.js
-index 618a88af51f1f00f914d8b6a7e607cb10e8a7fc0..2dbfef75608becdcbe25bd41a4640c4bae017e1d 100644
 --- a/dist/tools/tool-state/save-import/payloads/modules.js
 +++ b/dist/tools/tool-state/save-import/payloads/modules.js
-@@ -45,7 +45,7 @@ function buildModulesInventoryImportPreviews(extract, templates) {
+@@ -45,7 +45,7 @@
              level: item.level,
              rarity: item.rarityLabel,
              substats: buildModuleImportSubstatPreviews(item.category, item.effects),
@@ -69,7 +65,7 @@ index 618a88af51f1f00f914d8b6a7e607cb10e8a7fc0..2dbfef75608becdcbe25bd41a4640c4b
          };
      })
          .sort((a, b) => {
-@@ -76,7 +76,7 @@ function buildModulesEquippedImportPreviews(extract, templates) {
+@@ -76,7 +76,7 @@
              level: item.level,
              rarity: item.rarityLabel,
              substats,
@@ -79,10 +75,9 @@ index 618a88af51f1f00f914d8b6a7e607cb10e8a7fc0..2dbfef75608becdcbe25bd41a4640c4b
      });
  }
 diff --git a/dist/tools/tracker-cloud-schemas.d.ts b/dist/tools/tracker-cloud-schemas.d.ts
-index 2f27dbde86d627254b8cc32302e88ae7c7c8d889..5bfb80b2fb4db72f3e314f9a7e60558057721860 100644
 --- a/dist/tools/tracker-cloud-schemas.d.ts
 +++ b/dist/tools/tracker-cloud-schemas.d.ts
-@@ -289,3 +289,9 @@ export declare function buildTrackerRunCloudWritePayload(input: {
+@@ -289,3 +289,9 @@
      screenshotUrl?: string | null;
  }): TrackerRunCloudWrite;
  export declare function parseTrackerLifetimeCloudWrite(input: Record<string, unknown>): TrackerLifetimeCloudWrite;
@@ -93,10 +88,9 @@ index 2f27dbde86d627254b8cc32302e88ae7c7c8d889..5bfb80b2fb4db72f3e314f9a7e605580
 +/** An explicit total or all four valid components; incomplete totals remain unavailable. */
 +export declare function readTrackerModuleShardsTotal(run: Record<string, unknown>): number | null;
 diff --git a/dist/tools/tracker-cloud-schemas.js b/dist/tools/tracker-cloud-schemas.js
-index 335d29d9ab987f8baf0c4b11e4b31d1912dee418..13d6574837676d66a4866d73cf4ea12411222a39 100644
 --- a/dist/tools/tracker-cloud-schemas.js
 +++ b/dist/tools/tracker-cloud-schemas.js
-@@ -22,6 +22,9 @@ exports.hydrateTrackerCloudRun = hydrateTrackerCloudRun;
+@@ -22,6 +22,9 @@
  exports.parseTrackerRunCloudWrite = parseTrackerRunCloudWrite;
  exports.buildTrackerRunCloudWritePayload = buildTrackerRunCloudWritePayload;
  exports.parseTrackerLifetimeCloudWrite = parseTrackerLifetimeCloudWrite;
@@ -106,7 +100,7 @@ index 335d29d9ab987f8baf0c4b11e4b31d1912dee418..13d6574837676d66a4866d73cf4ea124
  const save_1 = require("thetowersdk/save");
  Object.defineProperty(exports, "normalizeRunDateText", { enumerable: true, get: function () { return save_1.normalizeRunDateText; } });
  Object.defineProperty(exports, "normalizeRunTimeText", { enumerable: true, get: function () { return save_1.normalizeRunTimeText; } });
-@@ -38,6 +41,44 @@ const zod_1 = require("zod");
+@@ -38,6 +41,44 @@
  const formatting_1 = require("thetowersdk/formatting");
  const primitives_1 = require("./tool-state/persistence/primitives");
  const normalization_1 = require("./tool-state/runs/normalization");
@@ -152,10 +146,9 @@ index 335d29d9ab987f8baf0c4b11e4b31d1912dee418..13d6574837676d66a4866d73cf4ea124
      $id: zod_1.z.string().optional(),
      $collectionId: zod_1.z.string().optional(),
 diff --git a/dist/tools/tracker-run-cloud-pair.js b/dist/tools/tracker-run-cloud-pair.js
-index f9a20c124a925e8d1e7046e3890a8f3013d411f6..8ff8d3c58a531e83d6620d6915584cb39debca9f 100644
 --- a/dist/tools/tracker-run-cloud-pair.js
 +++ b/dist/tools/tracker-run-cloud-pair.js
-@@ -201,7 +201,8 @@ async function writeTrackerRunCloudDocumentPair(input) {
+@@ -201,7 +201,8 @@
              ? existingProfileId.trim()
              : null;
      }
@@ -166,10 +159,9 @@ index f9a20c124a925e8d1e7046e3890a8f3013d411f6..8ff8d3c58a531e83d6620d6915584cb3
      }
      const mainPayload = {
 diff --git a/dist/tools/tracker-run-collection-split.js b/dist/tools/tracker-run-collection-split.js
-index 98b7536e17cf130f5e102fab12714618aab21fd5..6b9bda95a4c7e742e64838b724514d5c01231562 100644
 --- a/dist/tools/tracker-run-collection-split.js
 +++ b/dist/tools/tracker-run-collection-split.js
-@@ -7,6 +7,7 @@ exports.withTrackerRunUpdatedAtEpoch = withTrackerRunUpdatedAtEpoch;
+@@ -7,6 +7,7 @@
  const tracker_cloud_schemas_1 = require("./tracker-cloud-schemas");
  const tracker_run_cloud_write_1 = require("./tracker-run-cloud-write");
  const tracker_run_datetime_normalize_1 = require("./tracker-run-datetime-normalize");
@@ -177,7 +169,7 @@ index 98b7536e17cf130f5e102fab12714618aab21fd5..6b9bda95a4c7e742e64838b724514d5c
  const MAIN_FIELD_KEYS = new Set([
      ...tracker_run_cloud_write_1.TRACKER_RUN_LEGACY_REQUIRED_KEYS,
      ...tracker_cloud_schemas_1.RUN_MAIN_COLLECTION_OPTIONAL_FIELDS,
-@@ -33,6 +34,12 @@ function resolveRunDocumentId(run) {
+@@ -33,6 +34,12 @@
      return id;
  }
  function splitTrackerRunForCollections(run) {
@@ -190,7 +182,7 @@ index 98b7536e17cf130f5e102fab12714618aab21fd5..6b9bda95a4c7e742e64838b724514d5c
      const runId = resolveRunDocumentId(run);
      const userId = typeof run.userId === 'string' ? run.userId.trim() : '';
      const updatedAt = resolveTrackerRunUpdatedAtEpoch(run);
-@@ -45,8 +52,9 @@ function splitTrackerRunForCollections(run) {
+@@ -45,8 +52,9 @@
          updatedAt,
      };
      if (runId) {
@@ -202,7 +194,7 @@ index 98b7536e17cf130f5e102fab12714618aab21fd5..6b9bda95a4c7e742e64838b724514d5c
      }
      if (userId) {
          fieldsForPart1.userId = userId;
-@@ -85,7 +93,7 @@ function stitchTrackerRunCollections(part1, part2) {
+@@ -85,7 +93,7 @@
      return (0, tracker_run_datetime_normalize_1.repairTrackerRunDateTimeRecord)({
          ...merged,
          id: runId,
@@ -211,13 +203,280 @@ index 98b7536e17cf130f5e102fab12714618aab21fd5..6b9bda95a4c7e742e64838b724514d5c
      });
  }
  function resolveTrackerRunUpdatedAtEpoch(value) {
+diff --git a/dist/tools/tracker-run-coverage.d.ts b/dist/tools/tracker-run-coverage.d.ts
+new file mode 100644
+--- /dev/null
++++ b/dist/tools/tracker-run-coverage.d.ts
+@@ -0,0 +1,47 @@
++export declare const TRACKER_RUN_COVERAGE_PERCENTAGE_KEYS: readonly ["killsWithGoldenTowerPercentage", "destroyedByBlackHolePercentage", "destroyedInSpotlightPercentage", "taggedByDeathWavePercentage", "hitByOrbsPercentage", "destroyedInGoldenBotPercentage", "killsWithAmplifyBotPercentage", "summonedEnemiesPercentage"];
++export type TrackerRunCoveragePercentageKey = typeof TRACKER_RUN_COVERAGE_PERCENTAGE_KEYS[number];
++export type TrackerRunCoverageBasis = 'active-effect-kills' | 'direct-kills' | 'population';
++export interface TrackerRunCoverageDescriptor {
++    label: string;
++    sourceKeys: readonly string[];
++    denominatorKey: 'totalEnemies';
++    basis: TrackerRunCoverageBasis;
++    legacyKeys: readonly string[];
++    excludedKeys: readonly string[];
++}
++/** Field identity follows report sections, never similarly named hits or final blows. */
++export declare const TRACKER_RUN_COVERAGE_REGISTRY: {
++    readonly killsWithGoldenTowerPercentage: TrackerRunCoverageDescriptor;
++    readonly destroyedByBlackHolePercentage: TrackerRunCoverageDescriptor;
++    readonly destroyedInSpotlightPercentage: TrackerRunCoverageDescriptor;
++    readonly taggedByDeathWavePercentage: TrackerRunCoverageDescriptor;
++    readonly hitByOrbsPercentage: TrackerRunCoverageDescriptor;
++    readonly destroyedInGoldenBotPercentage: TrackerRunCoverageDescriptor;
++    readonly killsWithAmplifyBotPercentage: TrackerRunCoverageDescriptor;
++    readonly summonedEnemiesPercentage: TrackerRunCoverageDescriptor;
++};
++/** Kept separate from the existing eight-column compatibility surface. */
++export declare const TRACKER_RUN_DEATH_PENALTY_COVERAGE: TrackerRunCoverageDescriptor;
++export interface TrackerRunCoverageMeasurement {
++    status: 'measured' | 'unavailable' | 'invalid' | 'conflict';
++    percentage: number | null;
++    numerator: number | null;
++    denominator: number | null;
++    basis: TrackerRunCoverageBasis;
++    sourceKeys: string[];
++    reason: string | null;
++    /** Untrusted stored/displayed value, retained separately from canonical calculation. */
++    reportedPercentage: number | null;
++    reportedPrecision: number | null;
++}
++/** Full-string counter validation; unknown suffixes/junk never become numeric prefixes. */
++export declare function parseTrackerRunCoverageCount(value: unknown): number | null;
++export declare function resolveTrackerRunCoverage(run: Record<string, unknown>, key: TrackerRunCoveragePercentageKey): TrackerRunCoverageMeasurement;
++export declare function resolveTrackerRunCoverageDescriptor(run: Record<string, unknown>, metric: TrackerRunCoverageDescriptor, reported?: unknown): TrackerRunCoverageMeasurement;
++export declare function isTrackerRunCoveragePercentageKey(key: string): key is TrackerRunCoveragePercentageKey;
++export declare function readTrackerRunCoveragePercentage(run: Record<string, unknown>, key: TrackerRunCoveragePercentageKey): number | null;
++/** Resolve all eight registered values; every requested key is always assigned. */
++export declare function readTrackerRunCoveragePercentages(run: Record<string, unknown>): Record<TrackerRunCoveragePercentageKey, number | null>;
++/** Resolve only requested keys; omitted keys are absent, never defaulted to zero. */
++export declare function readTrackerRunCoveragePercentageSubset(run: Record<string, unknown>, keys: readonly TrackerRunCoveragePercentageKey[]): Partial<Record<TrackerRunCoveragePercentageKey, number | null>>;
++export declare function updateTrackerRunBestCoveragePercentage(previous: number | null, run: Record<string, unknown>, key: TrackerRunCoveragePercentageKey): number | null;
+diff --git a/dist/tools/tracker-run-coverage.js b/dist/tools/tracker-run-coverage.js
+new file mode 100644
+--- /dev/null
++++ b/dist/tools/tracker-run-coverage.js
+@@ -0,0 +1,184 @@
++"use strict";
++Object.defineProperty(exports, "__esModule", { value: true });
++exports.TRACKER_RUN_DEATH_PENALTY_COVERAGE = exports.TRACKER_RUN_COVERAGE_REGISTRY = exports.TRACKER_RUN_COVERAGE_PERCENTAGE_KEYS = void 0;
++exports.parseTrackerRunCoverageCount = parseTrackerRunCoverageCount;
++exports.resolveTrackerRunCoverage = resolveTrackerRunCoverage;
++exports.resolveTrackerRunCoverageDescriptor = resolveTrackerRunCoverageDescriptor;
++exports.isTrackerRunCoveragePercentageKey = isTrackerRunCoveragePercentageKey;
++exports.readTrackerRunCoveragePercentage = readTrackerRunCoveragePercentage;
++exports.readTrackerRunCoveragePercentages = readTrackerRunCoveragePercentages;
++exports.readTrackerRunCoveragePercentageSubset = readTrackerRunCoveragePercentageSubset;
++exports.updateTrackerRunBestCoveragePercentage = updateTrackerRunBestCoveragePercentage;
++const formatting_1 = require("thetowersdk/formatting");
++exports.TRACKER_RUN_COVERAGE_PERCENTAGE_KEYS = [
++    'killsWithGoldenTowerPercentage', 'destroyedByBlackHolePercentage', 'destroyedInSpotlightPercentage',
++    'taggedByDeathWavePercentage', 'hitByOrbsPercentage', 'destroyedInGoldenBotPercentage',
++    'killsWithAmplifyBotPercentage', 'summonedEnemiesPercentage',
++];
++function descriptor(label, source, excludedKeys = [], legacyKeys = [], basis = 'active-effect-kills') {
++    return { label, sourceKeys: [source], denominatorKey: 'totalEnemies', basis, legacyKeys, excludedKeys };
++}
++/** Field identity follows report sections, never similarly named hits or final blows. */
++exports.TRACKER_RUN_COVERAGE_REGISTRY = {
++    killsWithGoldenTowerPercentage: descriptor('Golden Tower', 'killsWithGoldenTower'),
++    destroyedByBlackHolePercentage: descriptor('Black Hole', 'killsWithBlackHole', ['enemiesHitByBlackHole', 'destroyedByBlackHole']),
++    destroyedInSpotlightPercentage: descriptor('Spotlight', 'destroyedInSpotlight'),
++    taggedByDeathWavePercentage: descriptor('Death Wave', 'killsWithDeathWave', ['enemiesHitByDeathWave'], ['taggedByDeathWave']),
++    hitByOrbsPercentage: descriptor('Orbs', 'killsWithOrbs', ['enemiesHitByOrbs', 'destroyedByOrbs']),
++    destroyedInGoldenBotPercentage: descriptor('Golden Bot', 'destroyedInGoldenBot'),
++    killsWithAmplifyBotPercentage: descriptor('Amp Bot', 'killsWithAmplifyBot'),
++    summonedEnemiesPercentage: descriptor('Summoned', 'guardianSummonedEnemies', [], [], 'population'),
++};
++/** Kept separate from the existing eight-column compatibility surface. */
++exports.TRACKER_RUN_DEATH_PENALTY_COVERAGE = descriptor('Death Penalty', 'killsWithDeathPenalty', [], [], 'direct-kills');
++function present(value) { return value !== null && value !== undefined && String(value).trim() !== ''; }
++/** Full-string counter validation; unknown suffixes/junk never become numeric prefixes. */
++function parseTrackerRunCoverageCount(value) {
++    if (typeof value === 'number')
++        return Number.isFinite(value) && value >= 0 ? value : null;
++    if (typeof value !== 'string')
++        return null;
++    // Most persisted counters are plain unsigned integers. Validate every character
++    // before skipping the unit/localization grammar; all other syntax uses it below.
++    if (/^[0-9]+$/.test(value)) {
++        const result = Number(value);
++        return Number.isFinite(result) ? result : null;
++    }
++    if (!present(value))
++        return null;
++    const raw = String(value).trim().replace(/\[\s*\d+(?:[.,]\d+)?\s*%\s*\]\s*$/, '').trim();
++    const match = raw.match(/^(\+?(?:\d+(?:[.,]\d+)?|\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d{1,3}(?:\.\d{3})+,\d+|\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:[.,]\d+)?)(?:[eE][+-]?\d+)?)\s*([a-zA-Z]*)$/);
++    if (!match || !Object.prototype.hasOwnProperty.call(formatting_1.unitMultipliers, match[2]))
++        return null;
++    const [mantissa, exponent = ''] = match[1].replace(/[ \u00a0\u202f]/g, '').split(/(?=[eE][+-]?\d+$)/);
++    // SDK normalizeDecimalSeparator defaults to English grouping. Preserve legacy
++    // normalizeNumericValue decimal commas only when they are not three-digit groups.
++    const grouped = /^\+?\d{1,3}(?:,\d{3})+(?:\.\d+)?$/.test(mantissa);
++    const commaDecimalGrouped = /^\+?\d{1,3}(?:\.\d{3})+,\d+$/.test(mantissa);
++    const normalized = grouped ? mantissa.replace(/,/g, '')
++        : commaDecimalGrouped ? mantissa.replace(/\./g, '').replace(',', '.') : mantissa.replace(',', '.');
++    const coefficient = Number(normalized + exponent);
++    const result = coefficient * formatting_1.unitMultipliers[match[2]];
++    return Number.isFinite(result) && result >= 0 ? result : null;
++}
++/** Shared primary-before-raw precedence for diagnostic and allocation-free reads. */
++function coverageFieldValue(run, key) {
++    if (present(run[key]))
++        return run[key];
++    const raw = run.rawParseFields;
++    return raw && typeof raw === 'object' && !Array.isArray(raw) ? raw[key] : undefined;
++}
++function coverageField(run, key) {
++    return { value: coverageFieldValue(run, key), source: present(run[key]) ? key : `rawParseFields.${key}` };
++}
++function coverageCount(run, metric) {
++    const sourceKeys = [];
++    let numerator = null;
++    let rawFirst;
++    let invalid = false;
++    let conflict = false;
++    for (const key of metric.sourceKeys) {
++        const field = coverageField(run, key);
++        if (!present(field.value))
++            continue;
++        if (!sourceKeys.length)
++            rawFirst = field.value;
++        sourceKeys.push(field.source);
++        const value = parseTrackerRunCoverageCount(field.value);
++        if (value === null)
++            invalid = true;
++        else if (numerator === null)
++            numerator = value;
++        else if (numerator !== value)
++            conflict = true;
++    }
++    return { sourceKeys, numerator, rawFirst, invalid, conflict };
++}
++function coverageRatio(numerator, denominator) {
++    const value = numerator / denominator * 100;
++    return Number.isFinite(value) ? value : null;
++}
++function resolveTrackerRunCoverage(run, key) {
++    const metric = exports.TRACKER_RUN_COVERAGE_REGISTRY[key];
++    return resolveTrackerRunCoverageDescriptor(run, metric, coverageField(run, key).value);
++}
++function resolveTrackerRunCoverageDescriptor(run, metric, reported) {
++    return resolveCoverageDescriptor(run, metric, reported, parseTrackerRunCoverageCount(coverageField(run, metric.denominatorKey).value));
++}
++function resolveCoverageDescriptor(run, metric, reported, denominator) {
++    const count = coverageCount(run, metric);
++    const sourceKeys = count.sourceKeys;
++    const embedded = String(count.rawFirst ?? '').match(/\[\s*(\d+(?:[.,]\d+)?)\s*%\s*\]\s*$/);
++    const reportedCandidate = present(reported) ? reported : embedded ? `${embedded[1]}%` : '';
++    const rawReported = (typeof reportedCandidate === 'string' || typeof reportedCandidate === 'number' ? String(reportedCandidate) : '').trim().replace(',', '.');
++    const reportedMatch = rawReported.match(/^(\d+)(?:\.(\d+))?\s*%?$/);
++    const reportedValue = reportedMatch ? Number(rawReported.replace('%', '').trim()) : null;
++    const reportedPercentage = reportedValue !== null && Number.isFinite(reportedValue) ? reportedValue : null;
++    const result = { status: 'unavailable', percentage: null, numerator: count.numerator, denominator,
++        basis: metric.basis, sourceKeys, reason: null, reportedPercentage, reportedPrecision: reportedPercentage !== null && reportedMatch ? (reportedMatch[2]?.length ?? 0) : null };
++    if (!sourceKeys.length) {
++        result.reason = metric.legacyKeys.some(key => present(coverageField(run, key).value)) ? 'legacy-semantic-basis-unverified'
++            : metric.excludedKeys.some(key => present(coverageField(run, key).value)) ? 'different-measurement-only' : 'missing-count';
++    }
++    else if (count.invalid) {
++        result.status = 'invalid';
++        result.reason = 'invalid-count';
++    }
++    else if (count.conflict) {
++        result.status = 'conflict';
++        result.reason = 'conflicting-counts';
++    }
++    else if (!present(coverageField(run, metric.denominatorKey).value)) {
++        result.reason = 'missing-denominator';
++    }
++    else if (denominator === null || denominator <= 0) {
++        result.status = 'invalid';
++        result.reason = 'invalid-denominator';
++    }
++    else {
++        // Compact counts may round above the denominator. Preserve the actual ratio.
++        const percentage = coverageRatio(result.numerator, denominator);
++        if (percentage !== null) {
++            result.status = 'measured';
++            result.percentage = percentage;
++        }
++        else {
++            result.status = 'invalid';
++            result.reason = 'nonfinite-ratio';
++        }
++    }
++    return result;
++}
++function isTrackerRunCoveragePercentageKey(key) {
++    return Object.prototype.hasOwnProperty.call(exports.TRACKER_RUN_COVERAGE_REGISTRY, key);
++}
++function readTrackerRunCoveragePercentage(run, key) {
++    return resolveTrackerRunCoverage(run, key).percentage;
++}
++/** Resolve all eight registered values; every requested key is always assigned. */
++function readTrackerRunCoveragePercentages(run) {
++    return readTrackerRunCoveragePercentageSubset(run, exports.TRACKER_RUN_COVERAGE_PERCENTAGE_KEYS);
++}
++/** Resolve only requested keys; omitted keys are absent, never defaulted to zero. */
++function readTrackerRunCoveragePercentageSubset(run, keys) {
++    const denominator = parseTrackerRunCoverageCount(coverageFieldValue(run, 'totalEnemies'));
++    const result = {};
++    for (const key of keys) {
++        const metric = exports.TRACKER_RUN_COVERAGE_REGISTRY[key];
++        // Every registered effect currently has one canonical source. The generic
++        // multi-source fallback preserves conflict validation if that contract expands.
++        const numerator = denominator === null || denominator <= 0 ? null
++            : metric.sourceKeys.length === 1
++                ? parseTrackerRunCoverageCount(coverageFieldValue(run, metric.sourceKeys[0]))
++                : (() => {
++                    const count = coverageCount(run, metric);
++                    return count.invalid || count.conflict ? null : count.numerator;
++                })();
++        result[key] = numerator === null ? null : coverageRatio(numerator, denominator);
++    }
++    return result;
++}
++function updateTrackerRunBestCoveragePercentage(previous, run, key) {
++    const value = readTrackerRunCoveragePercentage(run, key);
++    return value === null ? previous : Math.max(previous ?? value, value);
++}
 diff --git a/dist/tools/tracker-run-delta.d.ts b/dist/tools/tracker-run-delta.d.ts
-index c66e5e4d93ba03935bb4de02e489412d638e5d10..f8173b5423d979866eaea38ae357afc297a7bbef 100644
 --- a/dist/tools/tracker-run-delta.d.ts
 +++ b/dist/tools/tracker-run-delta.d.ts
-@@ -37,7 +37,7 @@ export type TrackerRunDeltaResult = {
+@@ -8,20 +8,10 @@
+     positive: boolean;
+ };
+ export type TrackerRunDeltaBaseline = Partial<Record<TrackerDeltaStatKey, number>>;
+-/**
+- * Orbs and Black Hole coverage can be derived from two different battle-report rows:
+- * the "Killed With Effect Active" count (what the game's own percentage uses) or the
+- * older "Enemies Hit By" count. Runs recorded before those kill-tagged rows were captured
+- * only have the latter, so a delta across that boundary compares two different measures
+- * and reports a jump that never happened. We record which basis produced each value so
+- * mismatched comparisons can be suppressed instead of shown as real movement.
+- */
+-export type CoverageDeltaBasis = 'kills' | 'hits' | 'mixed';
++/** Every coverage comparison carries its semantic basis from the shared registry. */
++export type CoverageDeltaBasis = 'active-effect-kills' | 'direct-kills' | 'population' | 'mixed';
+ export type TrackerRunDeltaCoverageBasis = Partial<Record<TrackerDeltaStatKey, CoverageDeltaBasis>>;
+-/**
+- * Which battle-report row a run's coverage percentage came from, or null for stats that
+- * have only ever had one source.
+- */
++/** Missing/invalid coverage and unrelated stats have no comparable basis. */
+ export declare function resolveCoverageDeltaBasis(run: Record<string, unknown>, key: TrackerDeltaStatKey): CoverageDeltaBasis | null;
+ export type TrackerRunDeltaResult = {
+     mode: RunDeltaMode;
+@@ -35,9 +25,9 @@
+  * Compute the delta baseline (reference values for comparison) from a list of same-type runs.
+  * For '7day' mode: average of all runs in the last 7 days.
   * For 'last' mode: the most recent run before the current one.
-  * The `currentRunId` is excluded from the reference pool.
+- * The `currentRunId` is excluded from the reference pool.
++ * The selected run is excluded by identity or ID from every metric's reference pool.
   */
 -export declare function computeTrackerRunDeltaBaseline(runs: Record<string, unknown>[], runType: string, mode: RunDeltaMode, currentRunId?: string): TrackerRunDeltaResult;
 +export declare function computeTrackerRunDeltaBaseline(runs: Record<string, unknown>[], runType: string, mode: RunDeltaMode, currentRunId?: string, selectedRun?: Record<string, unknown>): TrackerRunDeltaResult;
@@ -225,10 +484,17 @@ index c66e5e4d93ba03935bb4de02e489412d638e5d10..f8173b5423d979866eaea38ae357afc2
      sign: DeltaSign;
      annotation: string;
 diff --git a/dist/tools/tracker-run-delta.js b/dist/tools/tracker-run-delta.js
-index 542df7d7a8bae224ea656a64fa38fcf2e212091c..119c486ef8df0ded5b88c42a8dea77a7ba339651 100644
 --- a/dist/tools/tracker-run-delta.js
 +++ b/dist/tools/tracker-run-delta.js
-@@ -184,26 +184,10 @@ exports.TRACKER_DELTA_STAT_KEYS = [
+@@ -10,6 +10,7 @@
+ exports.getDeltaAnnotationForStat = getDeltaAnnotationForStat;
+ exports.getDeltaSign = getDeltaSign;
+ exports.resolveRunStatDisplayValue = resolveRunStatDisplayValue;
++const tracker_run_coverage_1 = require("./tracker-run-coverage");
+ const formatting_1 = require("thetowersdk/formatting");
+ /** Canonical numeric stat keys tracked for delta/avg comparison — covers every numeric column in runTableHeaders */
+ exports.TRACKER_DELTA_STAT_KEYS = [
+@@ -184,26 +185,12 @@
      'killsWithAmplifyBotPercentage',
      'summonedEnemiesPercentage',
  ];
@@ -240,8 +506,7 @@ index 542df7d7a8bae224ea656a64fa38fcf2e212091c..119c486ef8df0ded5b88c42a8dea77a7
 - * Which battle-report row a run's coverage percentage came from, or null for stats that
 - * have only ever had one source.
 - */
-+const { TRACKER_RUN_COVERAGE_PERCENTAGE_KEYS, readTrackerRunCoveragePercentage } = require("./tracker-run-derived-metrics");
-+// Compatibility export; calculation no longer uses coverage bases.
++/** Missing/invalid coverage and unrelated stats have no comparable basis. */
  function resolveCoverageDeltaBasis(run, key) {
 -    const sources = COVERAGE_DELTA_BASIS_SOURCES[key];
 -    if (!sources)
@@ -254,34 +519,27 @@ index 542df7d7a8bae224ea656a64fa38fcf2e212091c..119c486ef8df0ded5b88c42a8dea77a7
 -    if (parseNumericStat(run[sources.hits]) !== null)
 -        return 'hits';
 -    return null;
-+    return readTrackerRunCoveragePercentage(run, key) === null ? null : "kills";
++    if (!(0, tracker_run_coverage_1.isTrackerRunCoveragePercentageKey)(key))
++        return null;
++    const measurement = (0, tracker_run_coverage_1.resolveTrackerRunCoverage)(run, key);
++    return measurement.status === 'measured' ? measurement.basis : null;
  }
  const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
  const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
-@@ -222,16 +206,16 @@ function parseDurationToHours(run) {
-         return (parts[0] * 60 + parts[1]) / 3600;
-     return null;
+@@ -253,6 +240,8 @@
  }
--function parseNumericStat(value) {
-+function parseNumericStat(value, allowZero = false) {
-     const raw = String(value ?? '').trim();
--    if (!raw || raw === 'N/A' || raw === '0')
-+    if (!raw || raw === 'N/A' || (!allowZero && raw === '0'))
-         return null;
-     const normalized = (0, formatting_1.normalizeNumericValue)(raw);
-     if (!normalized)
-         return null;
-     const { value: parsed, unit } = (0, formatting_1.parseValueWithUnit)(normalized);
-     const num = (0, formatting_1.convertToNumericValue)(parsed, unit);
--    return Number.isFinite(num) && num > 0 ? num : null;
-+    return Number.isFinite(num) && (num > 0 || (allowZero && num === 0)) ? num : null;
- }
- function resolveRunTimestamp(run) {
-     const dateStr = String(run.date ?? run.runDate ?? '').trim();
-@@ -458,87 +442,8 @@ function readStatFromRun(run, key) {
+ // eslint-disable-next-line complexity
+ function readStatFromRun(run, key) {
++    if ((0, tracker_run_coverage_1.isTrackerRunCoveragePercentageKey)(key))
++        return (0, tracker_run_coverage_1.readTrackerRunCoveragePercentage)(run, key);
+     switch (key) {
+         // Primary
+         case 'wave': return parseNumericStat(run.wave);
+@@ -457,87 +446,6 @@
+         case 'destroyedByOther': return parseNumericStat(run.destroyedByOther);
          case 'destroyedInSpotlight': return parseNumericStat(run.destroyedInSpotlight);
          case 'destroyedInGoldenBot': return parseNumericStat(run.destroyedInGoldenBot);
-         // Percentages — read stored field first, fall back to computing from raw counts / totalEnemies
+-        // Percentages — read stored field first, fall back to computing from raw counts / totalEnemies
 -        case 'killsWithGoldenTowerPercentage': {
 -            const stored = parseNumericStat(run.killsWithGoldenTowerPercentage);
 -            if (stored !== null)
@@ -362,15 +620,15 @@ index 542df7d7a8bae224ea656a64fa38fcf2e212091c..119c486ef8df0ded5b88c42a8dea77a7
 -            const raw = parseNumericStat(run.guardianSummonedEnemies);
 -            return raw !== null ? (raw / tot) * 100 : null;
 -        }
--        default: return null;
-+        default: return TRACKER_RUN_COVERAGE_PERCENTAGE_KEYS.includes(key)
-+            ? readTrackerRunCoveragePercentage(run, key) : null;
+         default: return null;
      }
  }
- /**
-@@ -547,17 +452,20 @@ function readStatFromRun(run, key) {
+@@ -545,19 +453,21 @@
+  * Compute the delta baseline (reference values for comparison) from a list of same-type runs.
+  * For '7day' mode: average of all runs in the last 7 days.
   * For 'last' mode: the most recent run before the current one.
-  * The `currentRunId` is excluded from the reference pool.
+- * The `currentRunId` is excluded from the reference pool.
++ * The selected run is excluded by identity or ID from every metric's reference pool.
   */
 -function computeTrackerRunDeltaBaseline(runs, runType, mode, currentRunId) {
 +function computeTrackerRunDeltaBaseline(runs, runType, mode, currentRunId, selectedRun) {
@@ -379,7 +637,6 @@ index 542df7d7a8bae224ea656a64fa38fcf2e212091c..119c486ef8df0ded5b88c42a8dea77a7
      }
      const normalizedType = runType.trim() || 'Farming';
      const now = Date.now();
-+    // One current-run exclusion and reference pool for every metric.
 +    const current = selectedRun ?? (currentRunId ? resolveRunRecordById(runs, currentRunId) : undefined);
 +    const excludedId = currentRunId || (current ? resolveRunId(current) : '');
      // Filter to same type, excluding current run
@@ -391,7 +648,7 @@ index 542df7d7a8bae224ea656a64fa38fcf2e212091c..119c486ef8df0ded5b88c42a8dea77a7
              return false;
          return type.toLowerCase() === normalizedType.toLowerCase();
      });
-@@ -565,9 +473,8 @@ function computeTrackerRunDeltaBaseline(runs, runType, mode, currentRunId) {
+@@ -565,9 +475,8 @@
      const sorted = [...sameTypeRuns].sort((a, b) => resolveRunTimestamp(b) - resolveRunTimestamp(a));
      let referenceRuns;
      if (mode === 'last') {
@@ -403,83 +660,72 @@ index 542df7d7a8bae224ea656a64fa38fcf2e212091c..119c486ef8df0ded5b88c42a8dea77a7
              referenceRuns = sorted.filter(r => resolveRunTimestamp(r) < currentTs).slice(0, 1);
          }
          else {
-@@ -600,22 +507,8 @@ function buildTrackerRunDeltaBaselineWithBasis(referenceRuns) {
-     const baseline = {};
-     const coverageBasis = {};
-     for (const key of exports.TRACKER_DELTA_STAT_KEYS) {
--        const contributing = referenceRuns
--            .map(r => ({ run: r, value: readStatFromRun(r, key) }))
--            .filter((entry) => entry.value !== null);
--        if (contributing.length === 0)
--            continue;
--        const avg = contributing.reduce((sum, entry) => sum + entry.value, 0) / contributing.length;
--        baseline[key] = avg;
--        const bases = new Set(contributing
--            .map(entry => resolveCoverageDeltaBasis(entry.run, key))
--            .filter((basis) => basis !== null));
--        if (bases.size === 1) {
--            coverageBasis[key] = [...bases][0];
--        }
--        else if (bases.size > 1) {
--            coverageBasis[key] = 'mixed';
--        }
-+        const values = referenceRuns.map(run => readStatFromRun(run, key)).filter(value => value !== null);
-+        if (values.length) baseline[key] = values.reduce((sum, value) => sum + value, 0) / values.length;
-     }
-     return { baseline, coverageBasis };
- }
-@@ -750,16 +643,6 @@ function formatDeltaAnnotation(delta) {
-  * Compute and format the delta annotation for a given stat key using a run and a baseline.
-  */
- function getDeltaAnnotationForStat(run, key, baseline, coverageBasis) {
--    if (coverageBasis) {
--        const referenceBasis = coverageBasis[key];
--        const currentBasis = resolveCoverageDeltaBasis(run, key);
--        // Comparing a kill-tagged percentage against a hit-count one (or against a mixed
--        // reference pool) would report a change in measurement as a change in performance.
--        if (referenceBasis && currentBasis && referenceBasis !== currentBasis)
--            return '';
--        if (referenceBasis === 'mixed')
--            return '';
--    }
-     const currentVal = readStatFromRun(run, key);
-     const referenceVal = baseline[key] ?? null;
-     return formatDeltaAnnotation(computeStatDelta(currentVal, referenceVal));
-@@ -802,3 +685,4 @@ exports.TRACKER_STAT_EMBED_COLORS = {
-     utility: 0x66BB6A, // Green
-     default: 0x3b82f6, // Blue
- };
-+
 diff --git a/dist/tools/tracker-run-derived-metrics.d.ts b/dist/tools/tracker-run-derived-metrics.d.ts
-index a3e2f1c94563e045310c7e14555656c14afd56c2..b2a66a7427f14ece27d2d8e9a8c6c55c87094e70 100644
 --- a/dist/tools/tracker-run-derived-metrics.d.ts
 +++ b/dist/tools/tracker-run-derived-metrics.d.ts
-@@ -13,3 +13,6 @@ export declare const TRACKER_RUN_COVERAGE_LABEL_TO_PERCENTAGE_KEY: {
- };
- export type TrackerRunCoverageTableLabel = keyof typeof TRACKER_RUN_COVERAGE_LABEL_TO_PERCENTAGE_KEY;
- export declare function buildTrackerRunCoveragePercentageByLabel(run: Record<string, unknown>): Record<TrackerRunCoverageTableLabel, string>;
-+
-+export declare function readTrackerRunCoveragePercentage(run: Record<string, unknown>, key: string): number | null;
-+export declare function canUseStoredTrackerRunCoverage(key: string): boolean;
+@@ -1,5 +1,15 @@
+-export declare const TRACKER_RUN_COVERAGE_PERCENTAGE_KEYS: readonly ["killsWithGoldenTowerPercentage", "destroyedByBlackHolePercentage", "destroyedInSpotlightPercentage", "taggedByDeathWavePercentage", "hitByOrbsPercentage", "destroyedInGoldenBotPercentage", "killsWithAmplifyBotPercentage", "summonedEnemiesPercentage"];
++import { TRACKER_RUN_COVERAGE_PERCENTAGE_KEYS } from './tracker-run-coverage';
++export * from './tracker-run-coverage';
++/** Derived fields that adapters may carry alongside persisted battle-report source fields. */
++export declare const TRACKER_RUN_DERIVED_METRIC_KEYS: readonly ["moduleShards", "moduleShardsPerHour", "enemiesPerHour", "wavesPerHour", "killsWithGoldenTowerPercentage", "destroyedByBlackHolePercentage", "destroyedInSpotlightPercentage", "taggedByDeathWavePercentage", "hitByOrbsPercentage", "destroyedInGoldenBotPercentage", "killsWithAmplifyBotPercentage", "summonedEnemiesPercentage"];
++export declare const TRACKER_RUN_COVERAGE_PERCENTAGE_KEY_TO_SOURCES: Record<(typeof TRACKER_RUN_COVERAGE_PERCENTAGE_KEYS)[number], readonly string[]>;
+ export type TrackerRunDerivedMetricFields = Partial<Record<'moduleShards' | 'coinsPerHour' | 'cellsPerHour' | 'rerollShardsPerHour' | 'moduleShardsPerHour' | 'enemiesPerHour' | 'wavesPerHour' | (typeof TRACKER_RUN_COVERAGE_PERCENTAGE_KEYS)[number], string>>;
++/** Missing samples do not become zero; explicit measured zero participates in the mean. */
++export declare function averageTrackerRunCoverageSamples(values: readonly number[]): number | null;
++/** A measured zero is chartable; a series of absent measurements is not. */
++export declare function hasTrackerRunCoverageSamples(values: readonly number[]): boolean;
++/** Preserve the percentage printed by the game beside a coverage count. */
++export declare function readBattleReportDisplayedCoverage(sourceKey: string, rawValue: unknown): Partial<Record<(typeof TRACKER_RUN_COVERAGE_PERCENTAGE_KEYS)[number], string>>;
+ export declare function buildTrackerRunDerivedMetricFields(rawRun: Record<string, unknown>): TrackerRunDerivedMetricFields;
+ export declare const TRACKER_RUN_COVERAGE_LABEL_TO_PERCENTAGE_KEY: {
+     readonly 'Golden Tower': "killsWithGoldenTowerPercentage";
 diff --git a/dist/tools/tracker-run-derived-metrics.js b/dist/tools/tracker-run-derived-metrics.js
-index 596f6723137154ac008e300082644d8908827830..c66f51ecc808709d9b8f06cdc209a15a586fc88c 100644
 --- a/dist/tools/tracker-run-derived-metrics.js
 +++ b/dist/tools/tracker-run-derived-metrics.js
-@@ -1,8 +1,11 @@
+@@ -1,32 +1,38 @@
  "use strict";
++var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
++    if (k2 === undefined) k2 = k;
++    var desc = Object.getOwnPropertyDescriptor(m, k);
++    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
++      desc = { enumerable: true, get: function() { return m[k]; } };
++    }
++    Object.defineProperty(o, k2, desc);
++}) : (function(o, m, k, k2) {
++    if (k2 === undefined) k2 = k;
++    o[k2] = m[k];
++}));
++var __exportStar = (this && this.__exportStar) || function(m, exports) {
++    for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports, p)) __createBinding(exports, m, p);
++};
  Object.defineProperty(exports, "__esModule", { value: true });
- exports.TRACKER_RUN_COVERAGE_LABEL_TO_PERCENTAGE_KEY = exports.TRACKER_RUN_COVERAGE_PERCENTAGE_KEYS = void 0;
-+exports.canUseStoredTrackerRunCoverage = canUseStoredTrackerRunCoverage;
-+exports.readTrackerRunCoveragePercentage = readTrackerRunCoveragePercentage;
+-exports.TRACKER_RUN_COVERAGE_LABEL_TO_PERCENTAGE_KEY = exports.TRACKER_RUN_COVERAGE_PERCENTAGE_KEYS = void 0;
++exports.TRACKER_RUN_COVERAGE_LABEL_TO_PERCENTAGE_KEY = exports.TRACKER_RUN_COVERAGE_PERCENTAGE_KEY_TO_SOURCES = exports.TRACKER_RUN_DERIVED_METRIC_KEYS = void 0;
++exports.averageTrackerRunCoverageSamples = averageTrackerRunCoverageSamples;
++exports.hasTrackerRunCoverageSamples = hasTrackerRunCoverageSamples;
++exports.readBattleReportDisplayedCoverage = readBattleReportDisplayedCoverage;
  exports.buildTrackerRunDerivedMetricFields = buildTrackerRunDerivedMetricFields;
  exports.buildTrackerRunCoveragePercentageByLabel = buildTrackerRunCoveragePercentageByLabel;
-+const { readTrackerMetricValue } = require("./tracker-cloud-schemas");
  const formatting_1 = require("thetowersdk/formatting");
- exports.TRACKER_RUN_COVERAGE_PERCENTAGE_KEYS = [
-     'killsWithGoldenTowerPercentage',
-@@ -14,19 +17,49 @@ exports.TRACKER_RUN_COVERAGE_PERCENTAGE_KEYS = [
-     'killsWithAmplifyBotPercentage',
-     'summonedEnemiesPercentage',
+-exports.TRACKER_RUN_COVERAGE_PERCENTAGE_KEYS = [
+-    'killsWithGoldenTowerPercentage',
+-    'destroyedByBlackHolePercentage',
+-    'destroyedInSpotlightPercentage',
+-    'taggedByDeathWavePercentage',
+-    'hitByOrbsPercentage',
+-    'destroyedInGoldenBotPercentage',
+-    'killsWithAmplifyBotPercentage',
+-    'summonedEnemiesPercentage',
++const tracker_run_coverage_1 = require("./tracker-run-coverage");
++__exportStar(require("./tracker-run-coverage"), exports);
++/** Derived fields that adapters may carry alongside persisted battle-report source fields. */
++exports.TRACKER_RUN_DERIVED_METRIC_KEYS = [
++    'moduleShards',
++    'moduleShardsPerHour',
++    'enemiesPerHour',
++    'wavesPerHour',
++    ...tracker_run_coverage_1.TRACKER_RUN_COVERAGE_PERCENTAGE_KEYS,
  ];
 -// Coverage mirrors the game's "Killed With Effect Active" percentages. Black Hole and
 -// Orbs also appear under "Enemies Hit By" with slightly higher counts, so those stay as
@@ -493,53 +739,13 @@ index 596f6723137154ac008e300082644d8908827830..c66f51ecc808709d9b8f06cdc209a15a
 -    destroyedInGoldenBotPercentage: ['destroyedInGoldenBot'],
 -    killsWithAmplifyBotPercentage: ['killsWithAmplifyBot'],
 -    summonedEnemiesPercentage: ['guardianSummonedEnemies'],
-+// Coverage values always use one named report field, never a neighboring statistic.
-+const coverageSources = {
-+    killsWithGoldenTowerPercentage: ['killsWithGoldenTower', 'Golden Tower'],
-+    destroyedByBlackHolePercentage: ['killsWithBlackHole'],
-+    destroyedInSpotlightPercentage: ['destroyedInSpotlight', 'Destroyed in Spotlight'],
-+    taggedByDeathWavePercentage: ['taggedByDeathWave', 'Tagged by Death Wave'],
-+    hitByOrbsPercentage: ['killsWithOrbs'],
-+    destroyedInGoldenBotPercentage: ['destroyedInGoldenBot', 'Destroyed in Golden Bot'],
-+    killsWithAmplifyBotPercentage: ['killsWithAmplifyBot', 'Amplify Bot'],
-+    summonedEnemiesPercentage: ['guardianSummonedEnemies', 'Summoned enemies'],
- };
-+// These two stored keys historically carried hit-derived percentages and lack provenance.
-+const legacyCoveragePercentageKeys = new Set(['hitByOrbsPercentage', 'destroyedByBlackHolePercentage']);
-+function canUseStoredTrackerRunCoverage(key) {
-+    return Object.hasOwn(coverageSources, key) && !legacyCoveragePercentageKeys.has(key);
-+}
-+function readCoverageCount(...values) {
-+    for (const value of values) {
-+        let text = String(value ?? '').trim().replace(/\s*\[\s*\d+(?:[.,]\d+)?\s*%\s*\]$/, '').trim();
-+        if (!/^[\d., \u00a0\u202f]+[a-z]*$/i.test(text)) continue;
-+        if (/[ \u00a0\u202f]/.test(text) && !/^\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:[.,]\d+)?[a-z]*$/i.test(text)) continue;
-+        text = text.replace(/[ \u00a0\u202f]/g, '');
-+        if (/^\d{1,3}(?:,\d{3})+(?:\.\d+)?[a-z]*$/i.test(text)) text = text.replace(/,/g, '');
-+        else if (/^\d{1,3}(?:\.\d{3})+(?:,\d+)[a-z]*$/i.test(text) || /^\d{1,3}(?:\.\d{3}){2,}[a-z]*$/i.test(text)) text = text.replace(/\./g, '').replace(',', '.');
-+        else if (/^\d*,\d+[a-z]*$/i.test(text)) text = text.replace(',', '.');
-+        if (!/^(?:\d+(?:\.\d+)?|\.\d+)[a-z]*$/i.test(text)) continue;
-+        const count = readTrackerMetricValue(text);
-+        if (count !== null && count >= 0) return count;
-+    }
-+    return null;
-+}
-+function readTrackerRunCoveragePercentage(run, key) {
-+    const sources = coverageSources[key];
-+    if (!sources) return null;
-+    const [field, ...aliases] = sources;
-+    const count = readCoverageCount(run[field], run.rawParseFields?.[field], ...aliases.map(alias => run[alias]));
-+    const total = readCoverageCount(run.totalEnemies, run.rawParseFields?.totalEnemies, run['Total Enemies']);
-+    if (count !== null && total !== null && total > 0) return Math.min(100, count / total * 100);
-+    if (!canUseStoredTrackerRunCoverage(key)) return null;
-+    const stored = String(run[key] ?? '').trim().replace(/%$/, '').trim();
-+    const percentage = Number(stored.replace(',', '.'));
-+    return /^\d+(?:[.,]\d+)?$/.test(stored) && Number.isFinite(percentage) && percentage <= 100 ? percentage : null;
-+}
+-};
++// Compatibility map derives from the same descriptors as every numeric consumer.
++exports.TRACKER_RUN_COVERAGE_PERCENTAGE_KEY_TO_SOURCES = Object.fromEntries(tracker_run_coverage_1.TRACKER_RUN_COVERAGE_PERCENTAGE_KEYS.map(key => [key, tracker_run_coverage_1.TRACKER_RUN_COVERAGE_REGISTRY[key].sourceKeys]));
  const TRACKER_RUN_MODULE_SHARD_KEYS = [
      'cannonShardsFetched',
      'armorShardsFetched',
-@@ -46,12 +79,6 @@ function parseTrackerMetricNumber(rawValue) {
+@@ -46,11 +52,37 @@
      const numericValue = (0, formatting_1.convertToNumericValue)(parsed.value, parsed.unit);
      return Number.isFinite(numericValue) ? numericValue : null;
  }
@@ -548,11 +754,51 @@ index 596f6723137154ac008e300082644d8908827830..c66f51ecc808709d9b8f06cdc209a15a
 -    if (numericValue === null || !Number.isFinite(totalEnemies) || totalEnemies <= 0)
 -        return null;
 -    return `${Number(((numericValue / totalEnemies) * 100).toFixed(2))}%`;
--}
++/** Missing samples do not become zero; explicit measured zero participates in the mean. */
++function averageTrackerRunCoverageSamples(values) {
++    const measured = values.filter(Number.isFinite);
++    return measured.length ? measured.reduce((sum, value) => sum + value, 0) / measured.length : null;
++}
++/** A measured zero is chartable; a series of absent measurements is not. */
++function hasTrackerRunCoverageSamples(values) {
++    return values.some(Number.isFinite);
++}
++function roundToBattleReportCompactPrecision(value) {
++    const absolute = Math.abs(value);
++    const magnitude = absolute >= 1e15 ? 1e15
++        : absolute >= 1e12 ? 1e12
++            : absolute >= 1e9 ? 1e9
++                : absolute >= 1e6 ? 1e6
++                    : absolute >= 1e3 ? 1e3
++                        : 1;
++    if (magnitude === 1)
++        return value;
++    return Math.round((value / magnitude) * 100) / 100 * magnitude;
++}
++const TRACKER_RUN_COVERAGE_SOURCE_TO_PERCENTAGE_KEY = Object.fromEntries(Object.entries(exports.TRACKER_RUN_COVERAGE_PERCENTAGE_KEY_TO_SOURCES).flatMap(([percentageKey, sourceKeys]) => sourceKeys.map(sourceKey => [sourceKey, percentageKey])));
++/** Preserve the percentage printed by the game beside a coverage count. */
++function readBattleReportDisplayedCoverage(sourceKey, rawValue) {
++    const percentageKey = TRACKER_RUN_COVERAGE_SOURCE_TO_PERCENTAGE_KEY[sourceKey];
++    if (!percentageKey)
++        return {};
++    const match = String(rawValue ?? '').match(/\[\s*(\d+(?:[.,]\d+)?)\s*%\s*\]\s*$/);
++    if (!match)
++        return {};
++    return { [percentageKey]: `${match[1].replace(',', '.')}%` };
+ }
  function buildTrackerRunDerivedMetricFields(rawRun) {
      const fields = {};
-     const explicitModuleShards = String(rawRun.moduleShards ?? '').trim();
-@@ -98,23 +125,9 @@ function buildTrackerRunDerivedMetricFields(rawRun) {
+@@ -60,7 +92,8 @@
+     if (!explicitModuleShards || !explicitModuleShardsPerHour) {
+         const shardTotals = TRACKER_RUN_MODULE_SHARD_KEYS
+             .map(key => parseTrackerMetricNumber(rawRun[key]))
+-            .filter((value) => value !== null);
++            .filter((value) => value !== null)
++            .map(roundToBattleReportCompactPrecision);
+         if (shardTotals.length > 0) {
+             const total = shardTotals.reduce((sum, value) => sum + value, 0);
+             derivedModuleShards = (0, formatting_1.formatNumberForDisplay)(total);
+@@ -98,23 +131,11 @@
              fields[key] = derivedValue;
          }
      }
@@ -573,17 +819,18 @@ index 596f6723137154ac008e300082644d8908827830..c66f51ecc808709d9b8f06cdc209a15a
 -                break;
 -            }
 -        }
-+    for (const key of exports.TRACKER_RUN_COVERAGE_PERCENTAGE_KEYS) {
-+        const percentage = readTrackerRunCoveragePercentage(rawRun, key);
-+        if (percentage !== null) fields[key] = `${Number(percentage.toFixed(2))}%`;
++    const coverage = (0, tracker_run_coverage_1.readTrackerRunCoveragePercentages)(rawRun);
++    for (const percentageKey of tracker_run_coverage_1.TRACKER_RUN_COVERAGE_PERCENTAGE_KEYS) {
++        const percentage = coverage[percentageKey];
++        if (percentage !== null)
++            fields[percentageKey] = `${percentage.toFixed(1)}%`;
      }
      return fields;
  }
 diff --git a/dist/tools/tracker-run-table-display.js b/dist/tools/tracker-run-table-display.js
-index 30398d207ff02d5a976808dafae1edac61e28bfe..039f75e037f23bb8617f32597d9375107be5df91 100644
 --- a/dist/tools/tracker-run-table-display.js
 +++ b/dist/tools/tracker-run-table-display.js
-@@ -6,6 +6,7 @@ exports.normalizeTrackerRunTableColumnOrder = normalizeTrackerRunTableColumnOrde
+@@ -6,6 +6,7 @@
  exports.buildTrackerRunTableColumnValue = buildTrackerRunTableColumnValue;
  const formatting_1 = require("thetowersdk/formatting");
  const tracker_run_derived_metrics_1 = require("./tracker-run-derived-metrics");
@@ -591,7 +838,7 @@ index 30398d207ff02d5a976808dafae1edac61e28bfe..039f75e037f23bb8617f32597d937510
  exports.TRACKER_RUN_TABLE_COLUMN_OPTIONS = [
      'Tier',
      'Wave',
-@@ -32,14 +33,8 @@ function trimDisplayTimeSeconds(value) {
+@@ -32,14 +33,8 @@
      return /^\d{2}:\d{2}:\d{2}$/.test(trimmed) ? trimmed.slice(0, 5) : trimmed;
  }
  function formatTrackerRunTableMetric(value) {
