@@ -148,7 +148,7 @@ describe('upload-helpers single-line paste parsing', () => {
       killsWithGoldenTower: '10',
       killsWithBlackHole: '20',
       destroyedInSpotlight: '30',
-      taggedByDeathWave: '40',
+      killsWithDeathWave: '40',
       killsWithOrbs: '50',
       destroyedInGoldenBot: '60',
       killsWithAmplifyBot: '70',
