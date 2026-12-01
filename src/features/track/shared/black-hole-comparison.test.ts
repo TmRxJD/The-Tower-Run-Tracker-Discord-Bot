@@ -63,7 +63,7 @@ describe('patched corrected Black Hole comparisons', () => {
 it('keeps hit counts, weapon kills and corrected effect-active kills distinct in all coverage values', () => {
   const value = run('current', 0, { killsWithBlackHole: '840', enemiesHitByBlackHole: '970', destroyedByBlackHole: '120', destroyedByBlackHolePercentage: 12 });
   const { result, annotation } = compare([run('previous', 1, { killsWithBlackHole: '800', destroyedByBlackHolePercentage: 50 })], 'last', value);
-  expect(annotation).toBe('(+5.00%)'); expect(buildTrackerRunTableColumnValue(value, 'Black Hole')).toBe('84%');
+  expect(annotation).toBe('(+5.00%)'); expect(buildTrackerRunTableColumnValue(value, 'Black Hole')).toBe('84.0%');
   expect(generateCoverageDescription(value)).toContain('Black Hole: 84%');
   const share = buildShareEmbed({ user: { username: 'fixture' }, run: value, runTypeCounts: { Farming: 2 }, deltaResult: result });
   expect(JSON.stringify(share.data)).toContain('Black Hole: 84% (+5.00%)');
@@ -72,8 +72,8 @@ it('keeps hit counts, weapon kills and corrected effect-active kills distinct in
   expect(JSON.stringify(submission.data)).toContain('Black Hole: 84% (+5.00%)');
 });
 it('table/chart values recover only explicit raw corrected fields and preserve zero/unavailable denominators', () => {
-  expect(buildTrackerRunTableColumnValue(run('raw', 0, { rawParseFields: { killsWithBlackHole: '840', totalEnemies: '1000' }, destroyedByBlackHolePercentage: 10 }), 'Black Hole')).toBe('84%');
-  expect(buildTrackerRunTableColumnValue(run('zero', 0, { killsWithBlackHole: '0', enemiesHitByBlackHole: '900', destroyedByBlackHolePercentage: 90 }), 'Black Hole')).toBe('0%');
+  expect(buildTrackerRunTableColumnValue(run('raw', 0, { rawParseFields: { killsWithBlackHole: '840', totalEnemies: '1000' }, destroyedByBlackHolePercentage: 10 }), 'Black Hole')).toBe('84.0%');
+  expect(buildTrackerRunTableColumnValue(run('zero', 0, { killsWithBlackHole: '0', enemiesHitByBlackHole: '900', destroyedByBlackHolePercentage: 90 }), 'Black Hole')).toBe('0.0%');
   expect(buildTrackerRunTableColumnValue(run('invalid', 0, { killsWithBlackHole: '0', totalEnemies: '0', destroyedByBlackHolePercentage: 90 }), 'Black Hole')).toBe('N/A');
   expect(compare([run('weapon', 1, { destroyedByBlackHole: '800' })]).annotation).toBe('');
 });
