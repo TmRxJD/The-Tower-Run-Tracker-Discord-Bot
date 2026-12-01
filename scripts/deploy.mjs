@@ -1,5 +1,5 @@
 /* eslint-env node */
-/* global fetch */
+import { setTimeout } from 'node:timers'
 
 import { execSync } from 'node:child_process'
 import { mkdtempSync, readFileSync, rmSync, rmdirSync, symlinkSync, writeFileSync } from 'node:fs'
@@ -8,6 +8,7 @@ import { join, resolve } from 'node:path'
 import process from 'node:process'
 import sqlite3 from 'sqlite3'
 import { assertDeployment } from './deployment-guard.mjs'
+import { verifyPlatformArtifacts } from './verify-platform-artifacts.mjs'
 
 const action = process.argv[2]
 const serviceName = 'trackerbot'
@@ -112,7 +113,7 @@ function runIsolatedTests() {
     run(`git worktree add --detach "${checkout}" HEAD`)
     symlinkSync(resolve('node_modules'), linkedModules, 'junction')
     run('node node_modules/typescript/bin/tsc -p tsconfig.build.json', { cwd: checkout })
-    run('node --test scripts/deployment-guard.test.mjs', { cwd: checkout })
+    run('node --test scripts/deployment-guard.test.mjs scripts/verify-platform-artifacts.test.mjs', { cwd: checkout })
     run('node node_modules/vitest/vitest.mjs run', { cwd: checkout })
   } finally {
     try {
@@ -197,6 +198,8 @@ async function verifyService() {
   if (ready?.pid !== finalState.pid || ready.readyAt < finalState.pm2_env.pm_uptime) {
     throw new Error(`${serviceName} is online but has no current Discord ClientReady receipt`)
   }
+  if (!finalState.pm2_env.pm_cwd || resolve(finalState.pm2_env.pm_cwd) !== resolve(process.cwd())) throw new Error('Running bot cwd does not match guarded production root')
+  verifyPlatformArtifacts(finalState.pm2_env.pm_cwd)
   const uptimeSeconds = Math.round((Date.now() - finalState.pm2_env.pm_uptime) / 1000)
   process.stdout.write(`${serviceName} healthy: pid=${finalState.pid} sha=${artifact.sha} Discord ready, online for ${uptimeSeconds}s with no restarts over a ${seconds}s check\n`)
 }
@@ -306,6 +309,10 @@ switch (action) {
     break
   case 'activate':
     activateService()
+    break
+  case 'verify-platform':
+    assertDeployment()
+    process.stdout.write(JSON.stringify(verifyPlatformArtifacts(process.cwd())) + '\n')
     break
   case 'test':
     runIsolatedTests()

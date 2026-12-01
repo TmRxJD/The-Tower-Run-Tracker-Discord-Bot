@@ -1,0 +1,30 @@
+{
+  "packageName": "@tmrxjd/platform",
+  "version": "0.2.4",
+  "files": [
+    {
+      "path": "dist/tools/tracker-run-coverage.js",
+      "sha256": "cb6d3d4cf0292678252f1f3833d9387ecb25a40fcc7e0cff0fed4d0cfd160511"
+    },
+    {
+      "path": "dist/tools/tracker-run-coverage.d.ts",
+      "sha256": "932cec520bf9237e340334938799cb1566d35581960b967d5c5be2fac3e31ae4"
+    },
+    {
+      "path": "dist/tools/tracker-run-derived-metrics.js",
+      "sha256": "bc6c63acbd21f0bc34b873dc0c8b6d275308e466ecc73f3191038327b2b84e98"
+    },
+    {
+      "path": "dist/tools/tracker-run-derived-metrics.d.ts",
+      "sha256": "a50bb149464551f1eb5f39c7d22a5ab5f01fc4fb1d4ac66bc3d46f4430ee974a"
+    },
+    {
+      "path": "dist/tools/tracker-run-delta.js",
+      "sha256": "0a7831aa9a86dd7a2f822f75a3b1da913713b6710ed60e943be34fd3bd6eac0d"
+    },
+    {
+      "path": "dist/tools/tracker-run-delta.d.ts",
+      "sha256": "564ab03789559c0a0b438590567a6014adf33ce0c49fcae23a27241fdc80d795"
+    }
+  ]
+}

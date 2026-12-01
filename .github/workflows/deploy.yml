@@ -80,6 +80,9 @@ jobs:
       - name: Install dependencies
         run: pnpm run deploy:install
 
+      - name: Verify installed canonical platform artifacts
+        run: node scripts/deploy.mjs verify-platform
+
       - name: Validate local runtime env files
         shell: node {0}
         run: |
