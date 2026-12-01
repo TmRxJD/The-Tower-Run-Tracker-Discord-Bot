@@ -2,6 +2,24 @@ import { describe, expect, it } from 'vitest'
 import { buildLifetimeSubmissionResultEmbed, buildSubmissionResultEmbed } from './tracker-submission-embeds'
 
 describe('tracker submission embeds', () => {
+  it('does not promote normalized hit aliases or legacy DW tags into canonical coverage', () => {
+    const embed = buildSubmissionResultEmbed({
+      data: {
+        'Total Enemies': '1000',
+        'Enemies Hit By Black Hole': '900',
+        'Enemies Hit by Orbs': '800',
+        'Tagged by Death Wave': '700',
+        destroyedInSpotlight: '500',
+      },
+      isUpdate: false, runTypeCounts: {}, hasScreenshot: false,
+    });
+    const fields = (embed.data.fields ?? []).map(field => field.value).join('\n');
+    expect(fields).toContain('Spotlight: 50%');
+    expect(fields).not.toContain('Black Hole:');
+    expect(fields).not.toContain('Orbs:');
+    expect(fields).not.toContain('Death Wave:');
+  })
+
   it('shows missing metrics as unavailable and preserves explicit zero', () => {
     const missing = buildSubmissionResultEmbed({data: {}, isUpdate: false, runTypeCounts: {}, hasScreenshot: false}).data.description!;
     expect(missing).toContain('Coins: **Unavailable**');
