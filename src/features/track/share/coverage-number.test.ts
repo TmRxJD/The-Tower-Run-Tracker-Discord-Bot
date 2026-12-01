@@ -20,7 +20,7 @@ describe('game-report coverage number presentation', () => {
   it('uses localized counts for every coverage metric and the denominator', () => {
     const coverage = generateCoverageDescription({ totalEnemies: '1,000,000',
       killsWithGoldenTower: '900,00K[90,0%]', killsWithBlackHole: '800,00K[80,0%]',
-      destroyedInSpotlight: '700,00K[70,0%]', taggedByDeathWave: '600,00K',
+      destroyedInSpotlight: '700,00K[70,0%]', killsWithDeathWave: '600,00K',
       killsWithOrbs: '500,00K[50,0%]', destroyedInGoldenBot: '400,00K',
       killsWithAmplifyBot: '300,00K', guardianSummonedEnemies: '200,00K' });
     for (const line of ['Golden Tower: 90%', 'Black Hole: 80%', 'Spotlight: 70%',
@@ -30,7 +30,7 @@ describe('game-report coverage number presentation', () => {
   });
 
   it('renders the reported DW case through the real share embed entry point', () => {
-    const run = { totalEnemies: '749283', taggedByDeathWave: '653,35K',
+    const run = { totalEnemies: '749283', killsWithDeathWave: '653,35K',
       destroyedInSpotlight: '675255[90,1%]', killsWithOrbs: '670407[89,5%]',
       destroyedInGoldenBot: '429378[57,3%]', tier: '20', wave: '5558' };
     const embed = buildShareEmbed({ user: { username: 'test' }, run, runTypeCounts: {},
@@ -57,32 +57,32 @@ describe('game-report coverage number presentation', () => {
 
 it('uses the same report counts in embeds, tables and comparison for corrected and other coverage', () => {
   const prior = { id: 'prior', type: 'Farming', totalEnemies: '1.000,00',
-    killsWithOrbs: '500,00', killsWithBlackHole: '500,00', taggedByDeathWave: '500,00',
+    killsWithOrbs: '500,00', killsWithBlackHole: '500,00', killsWithDeathWave: '500,00',
     enemiesHitByOrbs: '990', destroyedByOrbs: '10', hitByOrbsPercentage: '99%' };
   const current = { ...prior, rawParseFields: {
-    killsWithOrbs: '600[60,0%]', killsWithBlackHole: '600[60,0%]', taggedByDeathWave: '600[60,0%]',
-  }, killsWithOrbs: null, killsWithBlackHole: null, taggedByDeathWave: null };
+    killsWithOrbs: '600[60,0%]', killsWithBlackHole: '600[60,0%]', killsWithDeathWave: '600[60,0%]',
+  }, killsWithOrbs: null, killsWithBlackHole: null, killsWithDeathWave: null };
   const result = computeTrackerRunDeltaBaseline([prior], 'Farming', 'last');
   const keys = ['hitByOrbsPercentage', 'destroyedByBlackHolePercentage', 'taggedByDeathWavePercentage'] as const;
   const labels = ['Orbs', 'Black Hole', 'Death Wave'] as const;
   for (const [i, key] of keys.entries()) {
     expect(result.baseline[key]).toBe(50);
     expect(getDeltaAnnotationForStat(current, key, result.baseline)).toBe('(+20.00%)');
-    expect(buildTrackerRunTableColumnValue(current, labels[i])).toBe('60%');
+    expect(buildTrackerRunTableColumnValue(current, labels[i])).toBe('60.0%');
     expect(generateCoverageDescription(current)).toContain(labels[i] + ': 60%');
   }
   expect(buildTrackerRunTableColumnValue({ ...prior, killsWithOrbs: null }, 'Orbs')).toBe('N/A');
 });
 
-it('preserves authoritative stored-only coverage but refuses superseded hit-derived percentages', () => {
+it('treats stored-only percentages uniformly as unavailable without canonical counts', () => {
   const run = { type: 'Farming', destroyedInSpotlightPercentage: '89,125%', hitByOrbsPercentage: '96%',
     destroyedByBlackHolePercentage: '95%', taggedByDeathWavePercentage: '0%' };
   const result = computeTrackerRunDeltaBaseline([run], 'Farming', 'last');
-  expect(result.baseline).toMatchObject({ destroyedInSpotlightPercentage: 89.125, taggedByDeathWavePercentage: 0 });
+  expect(result.baseline).not.toHaveProperty('destroyedInSpotlightPercentage');
+  expect(result.baseline).not.toHaveProperty('taggedByDeathWavePercentage');
   expect(result.baseline).not.toHaveProperty('hitByOrbsPercentage');
   expect(result.baseline).not.toHaveProperty('destroyedByBlackHolePercentage');
-  expect(buildTrackerRunTableColumnValue(run, 'Spotlight')).toBe('89.13%');
-  expect(generateCoverageDescription(run)).toContain('Spotlight: 89%');
-  expect(generateCoverageDescription(run)).toContain('Death Wave: 0%');
-  expect(generateCoverageDescription(run)).not.toContain('Orbs:');
+  expect(buildTrackerRunTableColumnValue(run, 'Spotlight')).toBe('N/A');
+  expect(generateCoverageDescription(run)).toBe('');
+  expect(generateCoverageDescription({ totalEnemies: 1000, taggedByDeathWave: 500 })).toBe('');
 });
